@@ -1,0 +1,16 @@
+[project]
+name = "e037-structured-heads-few-data"
+version = "0.1.0"
+description = "ExperimentsAI E000037: structured heads against a dense head trained on 1k, 2k and 5k CIFAR-10 images"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

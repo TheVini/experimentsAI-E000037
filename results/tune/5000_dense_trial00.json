@@ -1,0 +1,14 @@
+{
+ "size": 5000,
+ "arm": "dense",
+ "trial": 0,
+ "cfg": {
+  "lr": 0.001537114824797799,
+  "weight_decay": 0.00026909716107294924,
+  "head_init_mult": 0.10214072576172689
+ },
+ "acc": 74.4,
+ "train_seconds": 92.14403566399415,
+ "diverged": false,
+ "final_loss": 0.28088560700416565
+}

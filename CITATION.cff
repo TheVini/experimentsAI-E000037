@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000037: Structured heads against a dense head with 1k, 2k and 5k training images (CIFAR-10)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000037"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "A head with fewer free parameters could overfit less when the training set is small, but structured classifier heads had been compared with dense heads only at full dataset size. We train a shared convolutional trunk with a dense head or a Walsh-Hadamard (WHT), quaternion, log-domain or max-plus head on random subsamples of 1000, 2000 and 5000 CIFAR-10 images (10 seeds per cell, 12 independent tuning trials per cell, 1500 steps for every size). The WHT head's advantage over the dense head shrinks with training size: +1.52 pp at 1000 images, -1.29 pp at 5000 (interaction +2.81 pp, 95% CI [+2.18, +3.43], Holm p < 0.0001). The quaternion head's interaction (+0.82 pp) is inconclusive and the max-plus head is 7 to 10 pp worse at every size. The effect is limited to one trunk and one dataset."
+keywords:
+  - "structured heads"
+  - "few data"
+  - "Walsh-Hadamard"
+  - "quaternion"

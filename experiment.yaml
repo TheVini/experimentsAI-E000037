@@ -1,0 +1,170 @@
+id: E000037
+title: Structured heads against a dense head with 1k, 2k and 5k training images (CIFAR-10)
+slug: structured-heads-few-data
+status: concluded
+derived_from: E000013
+techniques:
+- Walsh-Hadamard head
+- quaternion head
+- log-domain head
+- max-plus head
+- few-data subsamples
+- interaction test
+- independent tuning draws
+- equivalence testing (TOST)
+references:
+- title: 'Qiu et al. Compute Better Spent: Replacing Dense Layers with Structured Matrices (arXiv:2406.06248), found in the
+    2026-12-25 search'
+  url: https://arxiv.org/abs/2406.06248
+  reason: structured layers need learning rates matched to their structure; efficiency, not few-data
+- title: 'EdgeLDR: quaternion low-displacement-rank layers (arXiv:2601.05379), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2601.05379
+  reason: quaternion structured layers; no small-training-set results in the retrieved text
+- title: NdLinear (arXiv:2503.17353), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2503.17353
+  reason: claims structure reduces overfitting when data are scarce; not a CIFAR-10 subset benchmark
+- title: E000002, E000013, E000031 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000031
+  reason: 'parents: structured heads at full CIFAR-10 size'
+fields:
+- efficient neural networks
+- structured matrices
+- low-data learning
+hypothesis:
+  h1: 'Training a shared convolutional trunk with a 2-layer head on random subsamples of CIFAR-10 (1000, 2000 or 5000 images,
+    1500 steps), the accuracy difference between a structured head (Walsh-Hadamard, or quaternion) and the dense head is more
+    favorable to the structured head at 1000 images than at 5000: I = d(1000) - d(5000) differs from 0 by at least 1.0 pp
+    (Welch on per-seed paired differences, Holm over the 2 families, two-sided), each (size, arm) tuned separately.'
+  h0: Each interaction is equivalent within +-1.0 pp (TOST, alpha 0.05); a comparison that is neither a difference nor equivalent
+    is reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: 0072b61
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- structured heads
+- few data
+- Walsh-Hadamard
+- quaternion
+pros:
+- 'Pre-registered interaction test with 10 seeds, paired subsamples and independent tuning per (size, arm): the WHT head gains
+  1.52 pp over the dense head at 1000 images and loses 1.29 pp at 5000 (I = +2.81 pp, CI [+2.18, +3.43], Holm p < 0.0001),
+  so the data-size dependence is real for this head'
+- 0 of 150 final runs and 0 of 180 tuning trials diverged; the tuning gives the same ordering as the final runs (WHT best
+  at 1000 images by validation accuracy, dense best at 5000)
+- The quaternion and log-domain heads stay within about 1.3 pp of the dense head at every size, with 2 to 8 times fewer head
+  parameters, which bounds what the structure costs
+cons:
+- The WHT head's advantage is 1.5 pp at 1000 images, a narrow setting, and it turns into a 1.3 pp loss at 5000 images, so
+  no practical gain is shown at realistic training sizes
+- The quaternion verdict is inconclusive (I = +0.82 pp, TOST p = 0.20); a larger sample or a wider margin would be needed
+  to call it
+- The max-plus head loses 7 to 10 pp at every size; its best learning rates (0.0084 to 0.0092) are near the top of the searched
+  range (0.01), so its tuning may be incomplete
+- One dataset, one jointly trained trunk, 1500 steps for every size, and a 5000-image validation pool used for tuning, which
+  is more validation data than a real few-data setting has
+potential_benefits: Shows where a fixed Walsh-Hadamard classifier head helps (about 1000 images of CIFAR-10) and where it
+  hurts (5000 images), so a structured head can be chosen by data size instead of by habit
+conclusion: 'H1 is supported for the Walsh-Hadamard head and not for the quaternion head. The interaction I = d(1000) - d(5000),
+  where d is the per-seed accuracy of the structured head minus the dense head, is +2.81 pp for the WHT head (95% CI [+2.18,
+  +3.43], Holm p < 0.0001, verdict difference): the WHT head is +1.52 pp better than the dense head at 1000 images and -1.29
+  pp worse at 5000 (2000 images: -0.06 pp). For the quaternion head I = +0.82 pp (CI [+0.36, +1.27], Holm p = 0.0017, TOST
+  p = 0.20): inconclusive, because it is neither equivalent within +-1.0 pp nor beyond the 1.0 pp margin. Exploratory: the
+  log-domain head shows I = +1.05 pp and the max-plus head is 7 to 10 pp worse than the dense head at every size (I = +2.99
+  pp only because it loses less at 1000 images). No run diverged. All numbers are for one convolutional trunk on CIFAR-10
+  subsets with 10 seeds per cell.'
+abstract: 'A head with fewer free parameters could overfit less when the training set is small, but structured classifier
+  heads had been compared with dense heads only at full dataset size. We train a shared convolutional trunk with a dense head
+  or a Walsh-Hadamard (WHT), quaternion, log-domain or max-plus head on random subsamples of 1000, 2000 and 5000 CIFAR-10
+  images (10 seeds per cell, 12 independent tuning trials per cell, 1500 steps for every size). The WHT head''s advantage
+  over the dense head shrinks with training size: +1.52 pp at 1000 images, -1.29 pp at 5000 (interaction +2.81 pp, 95% CI
+  [+2.18, +3.43], Holm p < 0.0001). The quaternion head''s interaction (+0.82 pp) is inconclusive and the max-plus head is
+  7 to 10 pp worse at every size. The effect is limited to one trunk and one dataset.'
+concluded_on: '2026-12-25'
+findings:
+- id: F-137
+  kind: positive
+  statement: 'Convolutional trunk with a Walsh-Hadamard head against a dense head on CIFAR-10 subsets (10 seeds per cell,
+    paired subsamples, 12 independent tuning trials per cell): the WHT head is +1.52 pp (95% CI [+0.77, +2.26]) better at
+    1000 images, -0.06 pp at 2000 and -1.29 pp (CI [-1.85, -0.72]) at 5000; the interaction d(1000) - d(5000) is +2.81 pp
+    (CI [+2.18, +3.43], Holm p < 0.0001), a difference.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-138
+  kind: 'null'
+  statement: 'Quaternion head against a dense head on CIFAR-10 subsets: d = +0.52 pp at 1000 images, -0.53 pp at 2000 and
+    -0.29 pp at 5000 (all three 95% intervals include 0); the interaction is +0.82 pp (95% CI [+0.36, +1.27], Holm p = 0.0017,
+    TOST p = 0.20), inconclusive: neither beyond the 1.0 pp margin nor equivalent within it.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-139
+  kind: negative
+  statement: The max-plus head is 6.6 to 10.0 pp worse than the dense head at every training size (1000, 2000, 5000 images;
+    10 seeds, independent tuning); its apparent interaction +2.99 pp (CI [+1.72, +4.25]) comes from a smaller loss at 1000
+    images (-6.97 pp) than at 5000 (-9.96 pp), not from any gain; exploratory, uncorrected.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.0
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.0
+    justification:
+      N: 'Structured layers are studied for compute efficiency (2406.06248) and NdLinear states that structure reduces overfitting
+        with scarce data (2503.17353), but the two 2026-12-25 searches (snippet-level) found no comparison of structured classifier
+        heads on CIFAR-10 subsets of 1000 to 5000 images: an extension of known structured heads to a new training-size axis.'
+      E: 10 seeds per (size, arm) cell with paired subsamples and independent 12-trial tuning per cell; the WHT interaction
+        is +2.81 pp (CI [+2.18, +3.43], Holm p < 0.0001) and is confirmed as a difference, but the quaternion interaction
+        (+0.82 pp, TOST p = 0.20) is inconclusive and everything rests on one dataset and one trunk.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 0072b61); one-command script; CIFAR-10
+        downloads automatically; 4.2 h of summed run time (about 1.4 h wall) on one consumer GPU, three parallel groups; no
+        clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on CIFAR-10 subsets with a small CNN; no application.'
+      A: 'Practical gain: narrow; a fixed WHT head helps by 1.5 pp only at 1000 images and costs 1.3 pp at 5000, so it is
+        usable as a small-data option, not as a general head.'
+      C: Structured layers and efficient heads are an active topic (several 2025-2026 papers in the searches, on Monarch,
+        Kronecker and quaternion layers); few-data regimes are less central.
+    search_queries:
+    - structured weight matrices Hadamard quaternion layers low-data regime small training set generalization compared to
+      dense layers
+    - structured layers Hadamard Fastfood circulant small training set data-limited regime classifier head comparison dense
+  last_commit:
+    date: '2026-12-25'
+    N: 2.0
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.0
+    justification:
+      N: 'Structured layers are studied for compute efficiency (2406.06248) and NdLinear states that structure reduces overfitting
+        with scarce data (2503.17353), but the two 2026-12-25 searches (snippet-level) found no comparison of structured classifier
+        heads on CIFAR-10 subsets of 1000 to 5000 images: an extension of known structured heads to a new training-size axis.'
+      E: 10 seeds per (size, arm) cell with paired subsamples and independent 12-trial tuning per cell; the WHT interaction
+        is +2.81 pp (CI [+2.18, +3.43], Holm p < 0.0001) and is confirmed as a difference, but the quaternion interaction
+        (+0.82 pp, TOST p = 0.20) is inconclusive and everything rests on one dataset and one trunk.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit 0072b61); one-command script; CIFAR-10
+        downloads automatically; 4.2 h of summed run time (about 1.4 h wall) on one consumer GPU, three parallel groups; no
+        clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on CIFAR-10 subsets with a small CNN; no application.'
+      A: 'Practical gain: narrow; a fixed WHT head helps by 1.5 pp only at 1000 images and costs 1.3 pp at 5000, so it is
+        usable as a small-data option, not as a general head.'
+      C: Structured layers and efficient heads are an active topic (several 2025-2026 papers in the searches, on Monarch,
+        Kronecker and quaternion layers); few-data regimes are less central.
+    search_queries:
+    - structured weight matrices Hadamard quaternion layers low-data regime small training set generalization compared to
+      dense layers
+    - structured layers Hadamard Fastfood circulant small training set data-limited regime classifier head comparison dense

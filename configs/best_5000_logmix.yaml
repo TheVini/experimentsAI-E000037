@@ -1,0 +1,7 @@
+arm: logmix
+head_init_mult: 0.18363956190128047
+lr: 0.005160804706996116
+size: 5000
+val_acc_mean3: 74.49333333333334
+val_acc_seed1000: 74.48
+weight_decay: 2.6382506673546986e-05

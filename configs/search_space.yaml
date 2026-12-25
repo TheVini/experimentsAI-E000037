@@ -1,0 +1,18 @@
+# E000037. Subsample sizes 1000, 2000, 5000 of the CIFAR-10 training set; fixed 1500 optimizer steps (batch 128) for every size, so smaller sizes see more epochs.
+# Per (size, arm): 12 random-search trials with INDEPENDENT draws (own random stream per cell), each as long as the final run (1500 steps), tuning seed 1000;
+# the best 3 trials are re-run with tuning seeds 1001 and 1002; the winner has the best mean validation accuracy. Validation = a fixed pool of 5000 images
+# drawn once from the training set (never used for training in tuning); training subsamples are drawn from the other 45 000 images with a seed that
+# depends on (size, seed). Every tuning seed and final seed therefore trains on its own independent subsample of the pool.
+sampler_seed: 20261229
+n_trials: 12
+steps: 1500
+batch_size: 128
+sizes: [1000, 2000, 5000]
+tune_seeds: [1000, 1001, 1002]
+confirm_top: 3
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+pool_seed: 12345
+lr:            {low: 3.0e-4, high: 1.0e-2}
+weight_decay:  {low: 1.0e-5, high: 1.0e-1}
+head_init_mult: {low: 0.1, high: 3.0}
+arms: [dense, wht, quat, logmix, maxplus]

@@ -1,0 +1,90 @@
+1000_dense 0 {'acc': 55.1, 'train_seconds': 92.75573494999844, 'diverged': False, 'final_loss': 0.0034621097147464752}
+1000_dense 1 {'acc': 54.34, 'train_seconds': 34.932010800999706, 'diverged': False, 'final_loss': 0.012833349406719208}
+1000_dense 2 {'acc': 56.84, 'train_seconds': 34.95983621600317, 'diverged': False, 'final_loss': 0.002015736885368824}
+1000_dense 3 {'acc': 54.8, 'train_seconds': 35.03145071200561, 'diverged': False, 'final_loss': 0.002041127532720566}
+1000_dense 4 {'acc': 55.28, 'train_seconds': 35.25626522999664, 'diverged': False, 'final_loss': 0.0020230961963534355}
+1000_dense 5 {'acc': 57.36, 'train_seconds': 35.086800111996126, 'diverged': False, 'final_loss': 0.0006657661870121956}
+1000_dense 6 {'acc': 57.02, 'train_seconds': 34.96176734600158, 'diverged': False, 'final_loss': 0.0007144911214709282}
+1000_dense 7 {'acc': 56.78, 'train_seconds': 32.21874240000034, 'diverged': False, 'final_loss': 0.0015901047736406326}
+1000_dense 8 {'acc': 56.16, 'train_seconds': 32.210762671995326, 'diverged': False, 'final_loss': 0.003655637614428997}
+1000_dense 9 {'acc': 55.82, 'train_seconds': 32.06093517100089, 'diverged': False, 'final_loss': 0.011343036778271198}
+1000_dense 10 {'acc': 55.94, 'train_seconds': 32.24926676301402, 'diverged': False, 'final_loss': 0.0006089312955737114}
+1000_dense 11 {'acc': 57.62, 'train_seconds': 32.30167039600201, 'diverged': False, 'final_loss': 0.00023063644766807556}
+1000_dense confirm 11 1001 58.08
+1000_dense confirm 11 1002 56.58
+1000_dense confirm 5 1001 58.6
+1000_dense confirm 5 1002 56.62
+1000_dense confirm 6 1001 58.22
+1000_dense confirm 6 1002 56.78
+1000_wht 0 {'acc': 58.14, 'train_seconds': 33.5886587890127, 'diverged': False, 'final_loss': 0.006243630312383175}
+1000_wht 1 {'acc': 55.1, 'train_seconds': 34.80125548101205, 'diverged': False, 'final_loss': 0.03825853765010834}
+1000_wht 2 {'acc': 56.02, 'train_seconds': 36.39524323500518, 'diverged': False, 'final_loss': 0.029511354863643646}
+1000_wht 3 {'acc': 57.68, 'train_seconds': 36.31257880201156, 'diverged': False, 'final_loss': 0.0021522007882595062}
+1000_wht 4 {'acc': 58.26, 'train_seconds': 36.39437384500343, 'diverged': False, 'final_loss': 0.00328120868653059}
+1000_wht 5 {'acc': 56.32, 'train_seconds': 36.286094801005675, 'diverged': False, 'final_loss': 0.015204239636659622}
+1000_wht 6 {'acc': 57.94, 'train_seconds': 36.3685416560038, 'diverged': False, 'final_loss': 0.005171655677258968}
+1000_wht 7 {'acc': 56.46, 'train_seconds': 34.32478228698892, 'diverged': False, 'final_loss': 0.018825670704245567}
+1000_wht 8 {'acc': 56.92, 'train_seconds': 33.326756424008636, 'diverged': False, 'final_loss': 0.009990762919187546}
+1000_wht 9 {'acc': 57.4, 'train_seconds': 33.28234099999827, 'diverged': False, 'final_loss': 0.014628401957452297}
+1000_wht 10 {'acc': 57.46, 'train_seconds': 33.349254309010576, 'diverged': False, 'final_loss': 0.0034782830625772476}
+1000_wht 11 {'acc': 57.58, 'train_seconds': 33.26534044700384, 'diverged': False, 'final_loss': 0.0033445069566369057}
+1000_wht confirm 4 1001 59.62
+1000_wht confirm 4 1002 58.58
+1000_wht confirm 0 1001 58.72
+1000_wht confirm 0 1002 57.54
+1000_wht confirm 6 1001 58.4
+1000_wht confirm 6 1002 57.34
+1000_quat 0 {'acc': 56.88, 'train_seconds': 34.74972954799887, 'diverged': False, 'final_loss': 0.0012080473825335503}
+1000_quat 1 {'acc': 55.06, 'train_seconds': 34.837242900001, 'diverged': False, 'final_loss': 0.008044403046369553}
+1000_quat 2 {'acc': 56.58, 'train_seconds': 35.018596299996716, 'diverged': False, 'final_loss': 0.0036665331572294235}
+1000_quat 3 {'acc': 55.46, 'train_seconds': 34.981342740997206, 'diverged': False, 'final_loss': 0.0055195121094584465}
+1000_quat 4 {'acc': 57.64, 'train_seconds': 35.01094818099227, 'diverged': False, 'final_loss': 0.00045887473970651627}
+1000_quat 5 {'acc': 55.26, 'train_seconds': 34.996930349996546, 'diverged': False, 'final_loss': 0.01837735064327717}
+1000_quat 6 {'acc': 57.06, 'train_seconds': 43.77391880500363, 'diverged': False, 'final_loss': 0.0004394538700580597}
+1000_quat 7 {'acc': 56.72, 'train_seconds': 39.67361639101, 'diverged': False, 'final_loss': 0.0005252351984381676}
+1000_quat 8 {'acc': 55.5, 'train_seconds': 34.90423758501129, 'diverged': False, 'final_loss': 0.011698256246745586}
+1000_quat 9 {'acc': 57.5, 'train_seconds': 34.83327063299657, 'diverged': False, 'final_loss': 0.0008595436811447144}
+1000_quat 10 {'acc': 57.38, 'train_seconds': 34.90645359799964, 'diverged': False, 'final_loss': 0.0005101161077618599}
+1000_quat 11 {'acc': 56.26, 'train_seconds': 34.84761123500357, 'diverged': False, 'final_loss': 0.0014907242730259895}
+1000_quat confirm 4 1001 59.1
+1000_quat confirm 4 1002 56.32
+1000_quat confirm 9 1001 58.82
+1000_quat confirm 9 1002 56.84
+1000_quat confirm 10 1001 59.24
+1000_quat confirm 10 1002 56.26
+1000_logmix 0 {'acc': 54.24, 'train_seconds': 36.31803115500952, 'diverged': False, 'final_loss': 0.0003661857917904854}
+1000_logmix 1 {'acc': 54.12, 'train_seconds': 36.240168186996016, 'diverged': False, 'final_loss': 0.011875327676534653}
+1000_logmix 2 {'acc': 56.5, 'train_seconds': 36.25494156499917, 'diverged': False, 'final_loss': 0.0005260314792394638}
+1000_logmix 3 {'acc': 55.06, 'train_seconds': 36.16899751400342, 'diverged': False, 'final_loss': 0.0007397867739200592}
+1000_logmix 4 {'acc': 55.02, 'train_seconds': 36.15693911600101, 'diverged': False, 'final_loss': 0.0025784019380807877}
+1000_logmix 5 {'acc': 54.28, 'train_seconds': 36.09932218499307, 'diverged': False, 'final_loss': 0.0074936989694833755}
+1000_logmix 6 {'acc': 55.16, 'train_seconds': 36.13189671799773, 'diverged': False, 'final_loss': 0.003322227858006954}
+1000_logmix 7 {'acc': 53.32, 'train_seconds': 36.136228214003495, 'diverged': False, 'final_loss': 0.0003986833617091179}
+1000_logmix 8 {'acc': 53.94, 'train_seconds': 36.14352316800796, 'diverged': False, 'final_loss': 0.00122787244617939}
+1000_logmix 9 {'acc': 54.52, 'train_seconds': 36.184519497997826, 'diverged': False, 'final_loss': 0.0017974283546209335}
+1000_logmix 10 {'acc': 55.78, 'train_seconds': 36.21055945799162, 'diverged': False, 'final_loss': 0.0005499981343746185}
+1000_logmix 11 {'acc': 56.66, 'train_seconds': 36.20260354800848, 'diverged': False, 'final_loss': 0.0004965793341398239}
+1000_logmix confirm 11 1001 57.44
+1000_logmix confirm 11 1002 56.96
+1000_logmix confirm 2 1001 58.12
+1000_logmix confirm 2 1002 57.12
+1000_logmix confirm 10 1001 57.16
+1000_logmix confirm 10 1002 55.14
+1000_maxplus 0 {'acc': 40.48, 'train_seconds': 41.21009538100043, 'diverged': False, 'final_loss': 0.8867381811141968}
+1000_maxplus 1 {'acc': 33.34, 'train_seconds': 41.07654148999427, 'diverged': False, 'final_loss': 1.3507580757141113}
+1000_maxplus 2 {'acc': 32.34, 'train_seconds': 41.02114005999465, 'diverged': False, 'final_loss': 1.500213623046875}
+1000_maxplus 3 {'acc': 35.34, 'train_seconds': 41.09042781800963, 'diverged': False, 'final_loss': 1.2479424476623535}
+1000_maxplus 4 {'acc': 46.2, 'train_seconds': 41.05740508400777, 'diverged': False, 'final_loss': 0.5039204359054565}
+1000_maxplus 5 {'acc': 32.68, 'train_seconds': 41.065326990996255, 'diverged': False, 'final_loss': 1.4274682998657227}
+1000_maxplus 6 {'acc': 34.8, 'train_seconds': 41.037478180005564, 'diverged': False, 'final_loss': 1.353224754333496}
+1000_maxplus 7 {'acc': 45.72, 'train_seconds': 41.17709598899819, 'diverged': False, 'final_loss': 0.5404127240180969}
+1000_maxplus 8 {'acc': 49.42, 'train_seconds': 41.11160338600166, 'diverged': False, 'final_loss': 0.1477545201778412}
+1000_maxplus 9 {'acc': 36.56, 'train_seconds': 41.41285824899387, 'diverged': False, 'final_loss': 1.2601661682128906}
+1000_maxplus 10 {'acc': 36.3, 'train_seconds': 41.00658776900673, 'diverged': False, 'final_loss': 1.1974773406982422}
+1000_maxplus 11 {'acc': 41.12, 'train_seconds': 41.11468837999564, 'diverged': False, 'final_loss': 0.9756737351417542}
+1000_maxplus confirm 8 1001 50.78
+1000_maxplus confirm 8 1002 48.38
+1000_maxplus confirm 4 1001 45.02
+1000_maxplus confirm 4 1002 44.1
+1000_maxplus confirm 7 1001 41.68
+1000_maxplus confirm 7 1002 45.34

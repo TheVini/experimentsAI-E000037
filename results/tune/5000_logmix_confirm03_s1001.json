@@ -1,0 +1,15 @@
+{
+ "size": 5000,
+ "arm": "logmix",
+ "trial": 3,
+ "seed": 1001,
+ "cfg": {
+  "lr": 0.0027315185947181884,
+  "weight_decay": 0.06244934683579757,
+  "head_init_mult": 1.1262131970975953
+ },
+ "acc": 73.7,
+ "train_seconds": 35.2296090569871,
+ "diverged": false,
+ "final_loss": 0.15740221738815308
+}

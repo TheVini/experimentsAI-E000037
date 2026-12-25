@@ -1,0 +1,7 @@
+arm: maxplus
+head_init_mult: 2.2714001475130887
+lr: 0.009239588801813813
+size: 5000
+val_acc_mean3: 66.36666666666666
+val_acc_seed1000: 67.12
+weight_decay: 0.0023336082709015387
